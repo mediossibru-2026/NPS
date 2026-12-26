@@ -10,8 +10,7 @@
 body{font-family:'Segoe UI',sans-serif;background:#f0f2f5;color:#111827}
 .header{background:linear-gradient(135deg,#2d5a27,#1e3d1a);color:#fff;padding:18px 32px;display:flex;justify-content:space-between;align-items:center}
 .header .brand{display:flex;align-items:center;gap:14px}
-.header img{height:42px}
-.header h1{font-size:1.25rem}.header p{font-size:.85rem;opacity:.85}
+.header img{height:42px}.header h1{font-size:1.25rem}.header p{font-size:.85rem;opacity:.85}
 .container{max-width:1300px;margin:0 auto;padding:28px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:28px}
 .kpi{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:4px solid #2d5a27}
@@ -54,7 +53,7 @@ td{padding:10px;border-bottom:1px solid #eee;vertical-align:top}
   </div>
 </div>
 <script>
-const WEB_APP_URL='PEGA_AQUI_TU_URL_DE_WEB_APP';   // termina en /exec
+const WEB_APP_URL='https://script.google.com/macros/s/AKfycbxc2-ZmlBJi1JqZbOFbRebwu6eh_r_tR5E0nHzq5tTEB-Sz4L4Vfrp1gEtUhV_GNUEH/exec';   // termina en /exec
 const TOKEN='mEDIOSSIBRU2026';
 let RES=null, chBar=null, chDonut=null;
 
@@ -64,26 +63,23 @@ async function cargar(){
     RES=await r.json();
     if(!RES.exito) throw new Error(RES.error||'Error');
     render();
-  }catch(e){ document.getElementById('tabla').innerHTML=`<div class="empty">Error: ${e.message}. Verifica WEB_APP_URL y token.</div>`; }
+  }catch(e){ document.getElementById('tabla').innerHTML=`<div class="empty">Error: ${e.message}. Verifica WEB_APP_URL (debe terminar en /exec) y el token.</div>`; }
 }
 function render(){
   document.getElementById('k-total').textContent=RES.total;
   document.getElementById('k-prom').textContent=RES.promedioGlobal;
   document.getElementById('k-si').textContent=RES.volveriaSi+'%';
-  document.getElementById('k-neg').textContent=RES.negativos.length;
-  // Barras
+  document.getElementById('k-neg').textContent=(RES.negativos||[]).length;
   const labels=RES.porPregunta.map(p=>p.etiqueta), data=RES.porPregunta.map(p=>Number(p.promedio));
   if(chBar) chBar.destroy();
   chBar=new Chart(document.getElementById('chBar'),{type:'bar',data:{labels,datasets:[{data,backgroundColor:'#2d5a27',borderRadius:6}]},
     options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:5}}}});
-  // Donut
   if(chDonut) chDonut.destroy();
   chDonut=new Chart(document.getElementById('chDonut'),{type:'doughnut',
     data:{labels:['SÍ','NO'],datasets:[{data:[RES.volveriaSi,RES.volveriaNo],backgroundColor:['#4ade80','#dc2626']}]},
     options:{plugins:{legend:{position:'bottom'}}}});
-  // Tabla
   const t=document.getElementById('tabla');
-  if(!RES.negativos.length){ t.innerHTML='<div class="empty">Sin alertas negativas. ✅</div>'; return; }
+  if(!(RES.negativos||[]).length){ t.innerHTML='<div class="empty">Sin alertas negativas.</div>'; return; }
   t.innerHTML=`<table><thead><tr><th>Fecha</th><th>Prom.</th><th>Volvería</th><th>Comentario</th><th>Contacto</th></tr></thead><tbody>`+
     RES.negativos.map(n=>{
       const fecha=new Date(n.fecha).toLocaleString('es-MX');
@@ -93,7 +89,7 @@ function render(){
     }).join('')+`</tbody></table>`;
 }
 function exportarCSV(){
-  if(!RES||!RES.negativos.length){alert('Sin datos');return;}
+  if(!RES||!(RES.negativos||[]).length){alert('Sin datos');return;}
   const head=['Fecha','Promedio','Volveria','Comentario','WhatsApp','Correo'];
   const rows=RES.negativos.map(n=>[new Date(n.fecha).toLocaleString('es-MX'),n.promedio,n.volveria,n.comentario,n.whatsapp,n.correo]);
   const csv=[head,...rows].map(r=>r.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
