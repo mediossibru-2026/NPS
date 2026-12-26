@@ -5,73 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Encuesta de Satisfacción | Grupo SIBRÚ</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;font-family:'Segoe UI',-apple-system,sans-serif;overflow:hidden;touch-action:manipulation}
-  body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a27 0%,#1e3d1a 100%)}
-  .top-bar{padding:20px 30px;display:flex;align-items:center;gap:16px;color:#fff;flex-shrink:0}
-  .top-bar img{height:45px}
-  .top-bar h1{font-size:1.3rem;font-weight:700}
-  .top-bar p{font-size:.85rem;opacity:.85}
-  .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
-  .card{background:#fff;border-radius:24px;padding:40px 30px;width:100%;max-width:600px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;text-align:center;animation:slideIn .4s ease-out;max-height:90vh;overflow-y:auto}
-  @keyframes slideIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-  .progress-wrap{position:fixed;top:0;left:0;right:0;height:6px;background:rgba(255,255,255,.2);z-index:100}
-  .progress-fill{height:100%;background:#4ade80;width:0%;transition:width .4s ease}
-  .welcome-icon{font-size:5rem;margin-bottom:20px}
-  .welcome-title{font-size:2rem;color:#2d5a27;font-weight:700;margin-bottom:12px}
-  .welcome-text{font-size:1.1rem;color:#6b7280;margin-bottom:30px;line-height:1.5}
-  .btn-start{background:#2d5a27;color:#fff;border:none;padding:20px 60px;font-size:1.3rem;font-weight:700;border-radius:16px;cursor:pointer;transition:transform .2s;box-shadow:0 8px 20px rgba(45,90,39,.3)}
-  .btn-start:active{transform:scale(.96)}
-  .question-number{font-size:.9rem;color:#6b7280;text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:12px}
-  .question-text{font-size:1.6rem;color:#111827;font-weight:700;margin-bottom:40px;line-height:1.3}
-  .faces{display:flex;justify-content:space-between;width:100%;gap:10px;margin-bottom:30px}
-  .face-btn{flex:1;background:#f9fafb;border:3px solid #e5e7eb;border-radius:20px;padding:20px 10px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:8px}
-  .face-btn:active{transform:scale(.95)}
-  .face-btn.selected{border-color:#2d5a27;background:#f0fdf4;transform:scale(1.05);box-shadow:0 8px 20px rgba(45,90,39,.2)}
-  .face-emoji{font-size:3rem;line-height:1}
-  .face-label{font-size:.75rem;color:#6b7280;font-weight:600;text-align:center}
-  .face-btn.selected .face-label{color:#2d5a27}
-  /* SÍ/NO */
-  .yesno{display:flex;gap:20px;width:100%;margin-bottom:30px}
-  .yn-btn{flex:1;background:#f9fafb;border:3px solid #e5e7eb;border-radius:20px;padding:30px 10px;cursor:pointer;transition:all .2s;font-size:1.4rem;font-weight:700;color:#374151}
-  .yn-btn:active{transform:scale(.96)}
-  .yn-btn.selected{border-color:#2d5a27;background:#f0fdf4;color:#2d5a27;box-shadow:0 8px 20px rgba(45,90,39,.2)}
-  .yn-emoji{font-size:2.5rem;display:block;margin-bottom:8px}
-  .btn-continue{background:#2d5a27;color:#fff;border:none;padding:18px 50px;font-size:1.1rem;font-weight:700;border-radius:14px;cursor:pointer;transition:all .2s;opacity:.4;pointer-events:none}
-  .btn-continue.active{opacity:1;pointer-events:auto;box-shadow:0 8px 20px rgba(45,90,39,.3)}
-  .btn-continue.active:active{transform:scale(.96)}
-  .comment-title{font-size:1.8rem;color:#2d5a27;font-weight:700;margin-bottom:12px}
-  .comment-subtitle{font-size:1rem;color:#6b7280;margin-bottom:24px}
-  .comment-textarea{width:100%;min-height:140px;padding:20px;border:2px solid #e5e7eb;border-radius:16px;font-size:1.1rem;font-family:inherit;resize:none;margin-bottom:20px;transition:border-color .2s}
-  .comment-textarea:focus{outline:none;border-color:#2d5a27}
-  .btn-row{display:flex;gap:12px;width:100%;justify-content:center}
-  .btn-skip{background:transparent;color:#6b7280;border:2px solid #e5e7eb;padding:14px 30px;font-size:1rem;font-weight:600;border-radius:12px;cursor:pointer}
-  .btn-send{background:#2d5a27;color:#fff;border:none;padding:14px 40px;font-size:1.1rem;font-weight:700;border-radius:12px;cursor:pointer;box-shadow:0 8px 20px rgba(45,90,39,.3)}
-  .btn-send:active{transform:scale(.96)}
-  /* Contacto dirección */
-  .contact-title{font-size:1.6rem;color:#2d5a27;font-weight:700;margin-bottom:8px}
-  .contact-subtitle{font-size:1rem;color:#6b7280;margin-bottom:24px;line-height:1.4}
-  .field{width:100%;margin-bottom:16px;text-align:left}
-  .field label{display:block;font-size:.9rem;font-weight:600;color:#374151;margin-bottom:6px}
-  .field input{width:100%;padding:16px;border:2px solid #e5e7eb;border-radius:14px;font-size:1.1rem;font-family:inherit;transition:border-color .2s}
-  .field input:focus{outline:none;border-color:#2d5a27}
-  .privacy-note{font-size:.85rem;color:#6b7280;margin-top:8px;line-height:1.4;display:flex;gap:8px;align-items:flex-start;text-align:left}
-  .privacy-note .lock{font-size:1.2rem}
-  .privacy-link{color:#2d5a27;font-weight:700;text-decoration:underline;cursor:pointer}
-  .thanks-icon{font-size:6rem;margin-bottom:20px;animation:bounce .6s}
-  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
-  .thanks-title{font-size:2.2rem;color:#2d5a27;font-weight:700;margin-bottom:12px}
-  .thanks-text{font-size:1.1rem;color:#6b7280}
-  .hidden{display:none!important}
-  /* Modal aviso */
-  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
-  .modal-overlay.visible{display:flex}
-  .modal-box{background:#fff;border-radius:20px;padding:30px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto;text-align:left}
-  .modal-box h2{color:#2d5a27;margin-bottom:16px;font-size:1.4rem}
-  .modal-box h3{color:#2d5a27;margin:16px 0 6px;font-size:1rem}
-  .modal-box p{color:#374151;font-size:.9rem;line-height:1.5;margin-bottom:8px}
-  .modal-close{background:#2d5a27;color:#fff;border:none;padding:14px 30px;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer;margin-top:20px;width:100%}
-  @media(min-height:800px){.card{padding:50px 40px}.question-text{font-size:1.8rem}.face-emoji{font-size:3.5rem}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:'Segoe UI',-apple-system,sans-serif;overflow:hidden;touch-action:manipulation}
+body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a27 0%,#1e3d1a 100%)}
+.top-bar{padding:20px 30px;display:flex;align-items:center;gap:16px;color:#fff;flex-shrink:0}
+.top-bar img{height:45px}.top-bar h1{font-size:1.3rem;font-weight:700}.top-bar p{font-size:.85rem;opacity:.85}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+.card{background:#fff;border-radius:24px;padding:40px 30px;width:100%;max-width:600px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;text-align:center;animation:slideIn .4s ease-out;max-height:90vh;overflow-y:auto}
+@keyframes slideIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:6px;background:rgba(255,255,255,.2);z-index:100}
+.progress-fill{height:100%;background:#4ade80;width:0%;transition:width .4s ease}
+.welcome-icon{font-size:5rem;margin-bottom:20px}.welcome-title{font-size:2rem;color:#2d5a27;font-weight:700;margin-bottom:12px}
+.welcome-text{font-size:1.1rem;color:#6b7280;margin-bottom:30px;line-height:1.5}
+.btn-start{background:#2d5a27;color:#fff;border:none;padding:20px 60px;font-size:1.3rem;font-weight:700;border-radius:16px;cursor:pointer;box-shadow:0 8px 20px rgba(45,90,39,.3)}
+.btn-start:active{transform:scale(.96)}
+.question-number{font-size:.9rem;color:#6b7280;text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:12px}
+.question-text{font-size:1.6rem;color:#111827;font-weight:700;margin-bottom:40px;line-height:1.3}
+.faces{display:flex;justify-content:space-between;width:100%;gap:10px;margin-bottom:30px}
+.face-btn{flex:1;background:#f9fafb;border:3px solid #e5e7eb;border-radius:20px;padding:20px 10px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:8px}
+.face-btn:active{transform:scale(.95)}
+.face-btn.selected{border-color:#2d5a27;background:#f0fdf4;transform:scale(1.05);box-shadow:0 8px 20px rgba(45,90,39,.2)}
+.face-emoji{font-size:3rem;line-height:1}.face-label{font-size:.75rem;color:#6b7280;font-weight:600}
+.face-btn.selected .face-label{color:#2d5a27}
+.yesno{display:flex;gap:20px;width:100%;margin-bottom:30px}
+.yn-btn{flex:1;background:#f9fafb;border:3px solid #e5e7eb;border-radius:20px;padding:30px 10px;cursor:pointer;transition:all .2s;font-size:1.4rem;font-weight:700;color:#374151}
+.yn-btn:active{transform:scale(.96)}
+.yn-btn.selected{border-color:#2d5a27;background:#f0fdf4;color:#2d5a27;box-shadow:0 8px 20px rgba(45,90,39,.2)}
+.yn-emoji{font-size:2.5rem;display:block;margin-bottom:8px}
+.btn-continue{background:#2d5a27;color:#fff;border:none;padding:18px 50px;font-size:1.1rem;font-weight:700;border-radius:14px;cursor:pointer;transition:all .2s;opacity:.4;pointer-events:none}
+.btn-continue.active{opacity:1;pointer-events:auto;box-shadow:0 8px 20px rgba(45,90,39,.3)}
+.btn-continue.active:active{transform:scale(.96)}
+.comment-title{font-size:1.8rem;color:#2d5a27;font-weight:700;margin-bottom:12px}.comment-subtitle{font-size:1rem;color:#6b7280;margin-bottom:24px}
+.comment-textarea{width:100%;min-height:140px;padding:20px;border:2px solid #e5e7eb;border-radius:16px;font-size:1.1rem;font-family:inherit;resize:none;margin-bottom:20px}
+.comment-textarea:focus{outline:none;border-color:#2d5a27}
+.btn-row{display:flex;gap:12px;width:100%;justify-content:center}
+.btn-skip{background:transparent;color:#6b7280;border:2px solid #e5e7eb;padding:14px 30px;font-size:1rem;font-weight:600;border-radius:12px;cursor:pointer}
+.btn-send{background:#2d5a27;color:#fff;border:none;padding:14px 40px;font-size:1.1rem;font-weight:700;border-radius:12px;cursor:pointer;box-shadow:0 8px 20px rgba(45,90,39,.3)}
+.btn-send:active{transform:scale(.96)}
+.contact-title{font-size:1.6rem;color:#2d5a27;font-weight:700;margin-bottom:8px}.contact-subtitle{font-size:1rem;color:#6b7280;margin-bottom:24px;line-height:1.4}
+.field{width:100%;margin-bottom:16px;text-align:left}.field label{display:block;font-size:.9rem;font-weight:600;color:#374151;margin-bottom:6px}
+.field input{width:100%;padding:16px;border:2px solid #e5e7eb;border-radius:14px;font-size:1.1rem;font-family:inherit}
+.field input:focus{outline:none;border-color:#2d5a27}
+.privacy-note{font-size:.85rem;color:#6b7280;margin-top:8px;line-height:1.4;display:flex;gap:8px;align-items:flex-start;text-align:left}
+.privacy-note .lock{font-size:1.2rem}.privacy-link{color:#2d5a27;font-weight:700;text-decoration:underline;cursor:pointer}
+.thanks-icon{font-size:6rem;margin-bottom:20px;animation:bounce .6s}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.thanks-title{font-size:2.2rem;color:#2d5a27;font-weight:700;margin-bottom:12px}.thanks-text{font-size:1.1rem;color:#6b7280}
+.hidden{display:none!important}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal-overlay.visible{display:flex}
+.modal-box{background:#fff;border-radius:20px;padding:30px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto;text-align:left}
+.modal-box h2{color:#2d5a27;margin-bottom:16px;font-size:1.4rem}.modal-box h3{color:#2d5a27;margin:16px 0 6px;font-size:1rem}
+.modal-box p{color:#374151;font-size:.9rem;line-height:1.5;margin-bottom:8px}
+.modal-close{background:#2d5a27;color:#fff;border:none;padding:14px 30px;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer;margin-top:20px;width:100%}
+@media(min-height:800px){.card{padding:50px 40px}.question-text{font-size:1.8rem}.face-emoji{font-size:3.5rem}}
 </style>
 </head>
 <body>
@@ -80,25 +67,19 @@
   <img src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png" alt="SIBRÚ">
   <div><h1>Encuesta de Satisfacción</h1><p>Tu opinión nos ayuda a mejorar</p></div>
 </div>
-
 <div class="stage">
-  <!-- Bienvenida -->
   <div class="card" id="screen-welcome">
     <div class="welcome-icon">👋</div>
     <div class="welcome-title">¡Hola!</div>
     <div class="welcome-text">Ayúdanos a mejorar tu experiencia en Grupo SIBRÚ.<br>Solo 7 preguntas rápidas.</div>
     <button class="btn-start" onclick="iniciar()">Comenzar</button>
   </div>
-
-  <!-- Pregunta dinámica -->
   <div class="card hidden" id="screen-question">
-    <div class="question-number" id="q-number">Pregunta 1 de 7</div>
+    <div class="question-number" id="q-number"></div>
     <div class="question-text" id="q-text"></div>
     <div id="answer-area"></div>
     <button class="btn-continue" id="btn-continue" onclick="siguiente()">Continuar →</button>
   </div>
-
-  <!-- Comentarios -->
   <div class="card hidden" id="screen-comment">
     <div class="comment-title">💬 Comentarios</div>
     <div class="comment-subtitle">¿Qué acción específica nos ayudaría a mejorar tu experiencia de compra?</div>
@@ -108,8 +89,6 @@
       <button class="btn-send" onclick="irContacto()">Continuar ✓</button>
     </div>
   </div>
-
-  <!-- Contacto dirección -->
   <div class="card hidden" id="screen-contact">
     <div class="contact-title">📞 ¿Necesitas contactar a dirección?</div>
     <div class="contact-subtitle">Déjanos un dato y nos pondremos en contacto contigo.</div>
@@ -121,16 +100,12 @@
       <button class="btn-send" onclick="enviar()">Enviar ✓</button>
     </div>
   </div>
-
-  <!-- Gracias -->
   <div class="card hidden" id="screen-thanks">
     <div class="thanks-icon">🎉</div>
     <div class="thanks-title">¡Gracias!</div>
     <div class="thanks-text">Tu opinión es muy importante para nosotros.</div>
   </div>
 </div>
-
-<!-- Modal aviso de privacidad -->
 <div class="modal-overlay" id="aviso-modal">
   <div class="modal-box">
     <h2>Aviso de Privacidad</h2>
@@ -142,14 +117,14 @@
     <h3>Transferencias</h3>
     <p>No se realizan transferencias de datos a terceros. La información es confidencial y de uso interno.</p>
     <h3>Derechos ARCO</h3>
-    <p>Usted puede ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición contactando a: <strong>58-81-21-11</strong> o en www.gruposibru.com.</p>
+    <p>Usted puede ejercer sus derechos de Acceso, Rectificación, Cancelación y Oposición contactando al <strong>58-81-21-11</strong> o en www.gruposibru.com.</p>
     <button class="modal-close" onclick="cerrarAviso()">Entendido</button>
   </div>
 </div>
-
 <script>
   // ====== CONFIGURACIÓN ======
-  const WEB_APP_URL = 'PEGA_AQUI_TU_URL_DE_WEB_APP'; // termina en /exec
+  const WEB_APP_URL = 'PEGA_AQUI_TU_URL_DE_WEB_APP'; // debe terminar en /exec
+  const TOKEN = 'mEDIOSSIBRU2026';
 
   const preguntas = [
     {t:"¿Cómo fue tu experiencia al ser atendido?", tipo:"faces"},
@@ -164,7 +139,6 @@
     {v:5,e:"😍",l:"Excelente"},{v:4,e:"🙂",l:"Buena"},{v:3,e:"😐",l:"Regular"},
     {v:2,e:"😕",l:"Mala"},{v:1,e:"😡",l:"Pésima"}
   ];
-
   let preguntaActual=0, respuestas=[], seleccionActual=null;
 
   function iniciar(){
@@ -222,8 +196,8 @@
       correo:document.getElementById('correo').value.trim(),
       timestamp:new Date().toISOString()
     };
-    // Envío real al Google Sheet (no-cors evita bloqueo CORS de Apps Script)
-    fetch(WEB_APP_URL,{
+    // CORREGIDO: el token va en la URL (antes faltaba y Apps Script respondía 401).
+    fetch(WEB_APP_URL + '?token=' + TOKEN, {
       method:'POST',
       mode:'no-cors',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
