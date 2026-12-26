@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encuesta de Satisfacción | Grupo SIBRÚ</title>
+  <link rel="stylesheet" href="assets/css/design-system.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <img class="header-logo" src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png" alt="SIBRÚ">
+        <div>
+          <div class="header-title">Encuesta de Satisfacción</div>
+          <div class="header-subtitle">Grupo SIBRÚ · Clientes de Mayoreo</div>
+        </div>
+      </div>
+      <div class="header-user"><span class="header-user-email">Su opinión impulsa nuestra mejora continua</span></div>
+    </header>
+
+    <!-- Progreso -->
+    <div class="progress-bar-wrap">
+      <div class="progress-meta"><span>Progreso de la encuesta</span><span id="progress-text">0% completado</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <div class="container">
+      <!-- Datos del cliente -->
+      <section class="client-card">
+        <h2 style="margin-bottom:16px">Datos del cliente</h2>
+        <div class="client-grid">
+          <div class="form-group"><label class="form-label">ID Cliente *</label><input class="form-input" id="id_cliente" placeholder="Ej. CLI-10293"></div>
+          <div class="form-group"><label class="form-label">Nombre / Razón social *</label><input class="form-input" id="nombre"></div>
+          <div class="form-group"><label class="form-label">Correo *</label><input class="form-input" id="correo" type="email"></div>
+          <div class="form-group"><label class="form-label">Teléfono *</label><input class="form-input" id="telefono"></div>
+        </div>
+      </section>
+
+      <div id="error-box"></div>
+
+      <!-- Bloques dinámicos -->
+      <section id="bloques-container"><div class="spinner"></div></section>
+
+      <!-- Cierre -->
+      <section class="cierre-card">
+        <h2 style="margin-bottom:8px">Comentarios finales</h2>
+        <p style="color:var(--sibru-text-secondary);margin-bottom:12px">¿Qué acción específica nos ayudaría a mejorar su experiencia de compra?</p>
+        <textarea class="form-textarea" id="comentario-general" rows="3" placeholder="Escriba aquí sus sugerencias..."></textarea>
+      </section>
+    </div>
+
+    <!-- Acciones -->
+    <div class="action-bar">
+      <span style="font-size:var(--font-size-sm);color:var(--sibru-text-secondary)">Los campos marcados con * son obligatorios</span>
+      <button class="btn btn-primary" id="btn-enviar" style="padding:14px 32px">Enviar evaluación</button>
+    </div>
+  </div>
+
+  <!-- Modal confirmación -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box">
+      <h2>¡Gracias por su evaluación!</h2>
+      <p style="color:var(--sibru-text-secondary)">Su Índice de Satisfacción registrado:</p>
+      <div class="modal-igs" id="modal-igs">—</div>
+      <p style="margin-bottom:20px">Su retroalimentación ya está en el panel directivo de Grupo SIBRÚ.</p>
+      <button class="btn btn-secondary" onclick="location.reload()">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="modules/encuesta/renderer.js"></script>
+  <script src="modules/encuesta/validador.js"></script>
+  <script src="modules/encuesta/submit.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await Renderer.cargar();
+      document.getElementById('btn-enviar').addEventListener('click', () => Submit.enviar());
+    });
+  </script>
+</body>
+</html>
