@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Encuesta de Satisfacción | Grupo SIBRÚ</title>
+<title>Encuesta de Satisfacción | Grupo SIBRÜ</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;font-family:'Segoe UI',-apple-system,sans-serif;overflow:hidden;touch-action:manipulation}
@@ -64,14 +64,14 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a2
 <body>
 <div class="progress-wrap"><div class="progress-fill" id="progress"></div></div>
 <div class="top-bar">
-  <img src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png" alt="SIBRÚ">
-  <div><h1>Encuesta de Satisfacción</h1><p>Tu opinión nos ayuda a mejorar</p></div>
+  <img src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png" alt="Grupo SIBRÜ">
+  <div><h1>Grupo SIBRÜ</h1><p>Tu opinión nos ayuda a mejorar</p></div>
 </div>
 <div class="stage">
   <div class="card" id="screen-welcome">
     <div class="welcome-icon">👋</div>
     <div class="welcome-title">¡Hola!</div>
-    <div class="welcome-text">Ayúdanos a mejorar tu experiencia en Grupo SIBRÚ.<br>Solo 7 preguntas rápidas.</div>
+    <div class="welcome-text">Ayúdanos a mejorar tu experiencia en Grupo SIBRÜ.<br>Solo 7 preguntas rápidas.</div>
     <button class="btn-start" onclick="iniciar()">Comenzar</button>
   </div>
   <div class="card hidden" id="screen-question">
@@ -109,7 +109,7 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a2
 <div class="modal-overlay" id="aviso-modal">
   <div class="modal-box">
     <h2>Aviso de Privacidad</h2>
-    <p><strong>Grupo SIBRÚ</strong>, con domicilio en Av. José María Morelos, Cuautitlán Izcalli, Estado de México, es responsable del uso y protección de sus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+    <p><strong>Grupo SIBRÜ</strong>, con domicilio en Av. José María Morelos, Cuautitlán Izcalli, Estado de México, es responsable del uso y protección de sus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
     <h3>Finalidad</h3>
     <p>Los datos recabados en esta encuesta se utilizan exclusivamente para medir la satisfacción del cliente, mejorar la calidad del servicio y dar seguimiento a comentarios dirigidos a la dirección general.</p>
     <h3>Datos recabados</h3>
@@ -122,8 +122,7 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a2
   </div>
 </div>
 <script>
-  // ====== CONFIGURACIÓN ======
-  const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxc2-ZmlBJi1JqZbOFbRebwu6eh_r_tR5E0nHzq5tTEB-Sz4L4Vfrp1gEtUhV_GNUEH/exec'; // debe terminar en /exec
+  const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxc2-ZmlBJi1JqZbOFbRebwu6eh_r_tR5E0nHzq5tTEB-Sz4L4Vfrp1gEtUhV_GNUEH/exec';
   const TOKEN = 'mEDIOSSIBRU2026';
 
   const preguntas = [
@@ -196,7 +195,6 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a2
       correo:document.getElementById('correo').value.trim(),
       timestamp:new Date().toISOString()
     };
-    // CORREGIDO: el token va en la URL (antes faltaba y Apps Script respondía 401).
     fetch(WEB_APP_URL + '?token=' + TOKEN, {
       method:'POST',
       mode:'no-cors',
