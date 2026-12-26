@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración | Encuesta SIBRÚ</title>
+  <link rel="stylesheet" href="assets/css/design-system.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <style>
+    .bloque-admin {
+      background: var(--sibru-card); border: 1px solid var(--sibru-border);
+      border-radius: var(--border-radius-md); margin-bottom: var(--spacing-md); overflow: hidden;
+    }
+    .bloque-admin-header {
+      background: var(--sibru-primary); color: white; padding: var(--spacing-md) var(--spacing-lg);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .bloque-admin-header h3 { margin: 0; font-size: var(--font-size-lg); }
+    .preguntas-list { padding: var(--spacing-md); }
+    .pregunta-admin {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: var(--spacing-sm); border-bottom: 1px solid var(--sibru-border);
+    }
+    .pregunta-admin:last-child { border-bottom: none; }
+    .btn-sm { padding: 4px 12px; font-size: var(--font-size-xs); }
+    
+    .ponderaciones-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-lg); margin-top: var(--spacing-lg);
+    }
+    .ponderacion-card {
+      background: var(--sibru-card); padding: var(--spacing-lg);
+      border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm);
+    }
+    .ponderacion-slider { width: 100%; margin: var(--spacing-md) 0; }
+    .ponderacion-value { font-size: var(--font-size-2xl); font-weight: 700; color: var(--sibru-primary); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <img class="header-logo" src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png" alt="SIBRÚ">
+        <div>
+          <div class="header-title">Panel de Administración</div>
+          <div class="header-subtitle">Encuesta de Satisfacción · Grupo SIBRÚ</div>
+        </div>
+      </div>
+      <div class="header-user">
+        <span class="header-user-email" id="user-email">—</span>
+        <button class="btn btn-danger btn-sm" onclick="Auth.logout()">Salir</button>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="nav-tabs">
+      <a class="nav-tab active" data-tab="config" onclick="Admin.cambiarTab('config')">Bloques y Preguntas</a>
+      <a class="nav-tab" data-tab="ponderaciones" onclick="Admin.cambiarTab('ponderaciones')">Ponderaciones</a>
+      <a class="nav-tab" data-tab="auditoria" onclick="Admin.cambiarTab('auditoria')">Auditoría</a>
+    </nav>
+
+    <div class="container">
+      <!-- Tab: Configuración -->
+      <section id="tab-config" class="tab-content">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <h2>Gestión de Bloques y Preguntas</h2>
+          <button class="btn btn-primary" onclick="Configurador.nuevoBloque()">+ Nuevo Bloque</button>
+        </div>
+        <div id="config-container"><div class="spinner"></div></div>
+      </section>
+
+      <!-- Tab: Ponderaciones -->
+      <section id="tab-ponderaciones" class="tab-content hidden">
+        <h2 style="margin-bottom:20px">Ajuste de Ponderaciones</h2>
+        <p style="color:var(--sibru-text-secondary);margin-bottom:20px">
+          La suma de todas las ponderaciones debe ser exactamente 100%. Los cambios se reflejarán inmediatamente en el cálculo del IGS.
+        </p>
+        <div id="ponderaciones-container"><div class="spinner"></div></div>
+      </section>
+
+      <!-- Tab: Auditoría -->
+      <section id="tab-auditoria" class="tab-content hidden">
+        <h2 style="margin-bottom:20px">Log de Auditoría</h2>
+        <div id="auditoria-container"><div class="spinner"></div></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="modules/admin/configurador.js"></script>
+  <script src="modules/admin/ponderaciones.js"></script>
+  <script src="modules/admin/auditoria.js"></script>
+  <script>
+    const Admin = {
+      init() {
+        if (!Auth.requireAuth()) return;
+        const s = Auth.getSession();
+        document.getElementById('user-email').textContent = s.correo;
+        this.cambiarTab('config');
+      },
+      cambiarTab(tab) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(`tab-${tab}`).classList.remove('hidden');
+        document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+        
+        if (tab === 'config') Configurador.cargar();
+        if (tab === 'ponderaciones') Ponderaciones.cargar();
+        if (tab === 'auditoria') Auditoria.cargar();
+      }
+    };
+    
+    document.addEventListener('DOMContentLoaded', () => Admin.init());
+  </script>
+</body>
+</html>
