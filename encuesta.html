@@ -1,85 +1,420 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Encuesta de Satisfacción | Grupo SIBRÚ</title>
-  <link rel="stylesheet" href="assets/css/design-system.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Encuesta de Satisfacción | Grupo SIBRÚ</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  
+  html, body {
+    height: 100%;
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+    background: #f0f2f5;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+  
+  body {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #2d5a27 0%, #1e3d1a 100%);
+  }
+  
+  /* Header */
+  .top-bar {
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .top-bar img { height: 45px; }
+  .top-bar h1 { font-size: 1.3rem; font-weight: 700; }
+  .top-bar p { font-size: 0.85rem; opacity: 0.85; }
+  
+  /* Contenedor principal */
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+  }
+  
+  .card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: slideIn 0.4s ease-out;
+  }
+  
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Progreso */
+  .progress-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: rgba(255,255,255,0.2);
+    z-index: 100;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #4ade80;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+  
+  /* Pantalla bienvenida */
+  .welcome-icon { font-size: 5rem; margin-bottom: 20px; }
+  .welcome-title { font-size: 2rem; color: #2d5a27; font-weight: 700; margin-bottom: 12px; }
+  .welcome-text { font-size: 1.1rem; color: #6b7280; margin-bottom: 30px; line-height: 1.5; }
+  
+  .btn-start {
+    background: #2d5a27;
+    color: white;
+    border: none;
+    padding: 20px 60px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 8px 20px rgba(45,90,39,0.3);
+  }
+  .btn-start:active { transform: scale(0.96); }
+  
+  /* Pantalla de pregunta */
+  .question-number {
+    font-size: 0.9rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .question-text {
+    font-size: 1.6rem;
+    color: #111827;
+    font-weight: 700;
+    margin-bottom: 40px;
+    line-height: 1.3;
+  }
+  
+  /* Caritas */
+  .faces {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .face-btn {
+    flex: 1;
+    background: #f9fafb;
+    border: 3px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 20px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .face-btn:active { transform: scale(0.95); }
+  .face-btn.selected {
+    border-color: #2d5a27;
+    background: #f0fdf4;
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(45,90,39,0.2);
+  }
+  .face-emoji { font-size: 3rem; line-height: 1; }
+  .face-label { font-size: 0.75rem; color: #6b7280; font-weight: 600; text-align: center; }
+  .face-btn.selected .face-label { color: #2d5a27; }
+  
+  /* Botón continuar */
+  .btn-continue {
+    background: #2d5a27;
+    color: white;
+    border: none;
+    padding: 18px 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .btn-continue.active {
+    opacity: 1;
+    pointer-events: auto;
+    box-shadow: 0 8px 20px rgba(45,90,39,0.3);
+  }
+  .btn-continue.active:active { transform: scale(0.96); }
+  
+  /* Pantalla comentarios */
+  .comment-title { font-size: 1.8rem; color: #2d5a27; font-weight: 700; margin-bottom: 12px; }
+  .comment-subtitle { font-size: 1rem; color: #6b7280; margin-bottom: 24px; }
+  .comment-textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 20px;
+    border: 2px solid #e5e7eb;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    resize: none;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+  .comment-textarea:focus { outline: none; border-color: #2d5a27; }
+  .btn-skip {
+    background: transparent;
+    color: #6b7280;
+    border: 2px solid #e5e7eb;
+    padding: 14px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-right: 10px;
+  }
+  .btn-send {
+    background: #2d5a27;
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(45,90,39,0.3);
+  }
+  .btn-send:active { transform: scale(0.96); }
+  
+  /* Pantalla gracias */
+  .thanks-icon { font-size: 6rem; margin-bottom: 20px; animation: bounce 0.6s; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  .thanks-title { font-size: 2.2rem; color: #2d5a27; font-weight: 700; margin-bottom: 12px; }
+  .thanks-text { font-size: 1.1rem; color: #6b7280; }
+  
+  /* Ocultar */
+  .hidden { display: none !important; }
+  
+  /* Ajustes tablet */
+  @media (min-height: 800px) {
+    .card { padding: 50px 40px; }
+    .question-text { font-size: 1.8rem; }
+    .face-emoji { font-size: 3.5rem; }
+  }
+</style>
 </head>
 <body>
-  <div class="page-wrapper">
-    <!-- Header -->
-    <header class="header">
-      <div class="header-brand">
-        <img class="header-logo" src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png" alt="SIBRÚ">
-        <div>
-          <div class="header-title">Encuesta de Satisfacción</div>
-          <div class="header-subtitle">Grupo SIBRÚ · Clientes de Mayoreo</div>
-        </div>
-      </div>
-      <div class="header-user"><span class="header-user-email">Su opinión impulsa nuestra mejora continua</span></div>
-    </header>
 
-    <!-- Progreso -->
-    <div class="progress-bar-wrap">
-      <div class="progress-meta"><span>Progreso de la encuesta</span><span id="progress-text">0% completado</span></div>
-      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+<!-- Barra de progreso -->
+<div class="progress-wrap"><div class="progress-fill" id="progress"></div></div>
+
+<!-- Header -->
+<div class="top-bar">
+  <img src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png" alt="SIBRÚ">
+  <div>
+    <h1>Encuesta de Satisfacción</h1>
+    <p>Tu opinión nos ayuda a mejorar</p>
+  </div>
+</div>
+
+<!-- Escenario -->
+<div class="stage">
+
+  <!-- Pantalla 0: Bienvenida -->
+  <div class="card" id="screen-welcome">
+    <div class="welcome-icon">👋</div>
+    <div class="welcome-title">¡Hola!</div>
+    <div class="welcome-text">Ayúdanos a mejorar tu experiencia en Grupo SIBRÚ.<br>Solo 7 preguntas rápidas.</div>
+    <button class="btn-start" onclick="iniciar()">Comenzar</button>
+  </div>
+
+  <!-- Pantalla de pregunta (dinámica) -->
+  <div class="card hidden" id="screen-question">
+    <div class="question-number" id="q-number">Pregunta 1 de 7</div>
+    <div class="question-text" id="q-text">¿Cómo fue tu experiencia?</div>
+    <div class="faces" id="faces-container">
+      <button class="face-btn" data-value="5" onclick="seleccionar(this, 5)">
+        <div class="face-emoji">😍</div>
+        <div class="face-label">Excelente</div>
+      </button>
+      <button class="face-btn" data-value="4" onclick="seleccionar(this, 4)">
+        <div class="face-emoji">🙂</div>
+        <div class="face-label">Buena</div>
+      </button>
+      <button class="face-btn" data-value="3" onclick="seleccionar(this, 3)">
+        <div class="face-emoji">😐</div>
+        <div class="face-label">Regular</div>
+      </button>
+      <button class="face-btn" data-value="2" onclick="seleccionar(this, 2)">
+        <div class="face-emoji">😕</div>
+        <div class="face-label">Mala</div>
+      </button>
+      <button class="face-btn" data-value="1" onclick="seleccionar(this, 1)">
+        <div class="face-emoji">😡</div>
+        <div class="face-label">Pésima</div>
+      </button>
     </div>
+    <button class="btn-continue" id="btn-continue" onclick="siguiente()">Continuar →</button>
+  </div>
 
-    <div class="container">
-      <!-- Datos del cliente -->
-      <section class="client-card">
-        <h2 style="margin-bottom:16px">Datos del cliente</h2>
-        <div class="client-grid">
-          <div class="form-group"><label class="form-label">ID Cliente *</label><input class="form-input" id="id_cliente" placeholder="Ej. CLI-10293"></div>
-          <div class="form-group"><label class="form-label">Nombre / Razón social *</label><input class="form-input" id="nombre"></div>
-          <div class="form-group"><label class="form-label">Correo *</label><input class="form-input" id="correo" type="email"></div>
-          <div class="form-group"><label class="form-label">Teléfono *</label><input class="form-input" id="telefono"></div>
-        </div>
-      </section>
-
-      <div id="error-box"></div>
-
-      <!-- Bloques dinámicos -->
-      <section id="bloques-container"><div class="spinner"></div></section>
-
-      <!-- Cierre -->
-      <section class="cierre-card">
-        <h2 style="margin-bottom:8px">Comentarios finales</h2>
-        <p style="color:var(--sibru-text-secondary);margin-bottom:12px">¿Qué acción específica nos ayudaría a mejorar su experiencia de compra?</p>
-        <textarea class="form-textarea" id="comentario-general" rows="3" placeholder="Escriba aquí sus sugerencias..."></textarea>
-      </section>
-    </div>
-
-    <!-- Acciones -->
-    <div class="action-bar">
-      <span style="font-size:var(--font-size-sm);color:var(--sibru-text-secondary)">Los campos marcados con * son obligatorios</span>
-      <button class="btn btn-primary" id="btn-enviar" style="padding:14px 32px">Enviar evaluación</button>
+  <!-- Pantalla comentarios -->
+  <div class="card hidden" id="screen-comment">
+    <div class="comment-title">💬 Comentarios</div>
+    <div class="comment-subtitle">¿Qué acción específica nos ayudaría a mejorar tu experiencia de compra?</div>
+    <textarea class="comment-textarea" id="comentario" placeholder="Escribe aquí tus sugerencias (opcional)..."></textarea>
+    <div>
+      <button class="btn-skip" onclick="enviar()">Saltar</button>
+      <button class="btn-send" onclick="enviar()">Enviar ✓</button>
     </div>
   </div>
 
-  <!-- Modal confirmación -->
-  <div class="modal-overlay" id="modal-overlay">
-    <div class="modal-box">
-      <h2>¡Gracias por su evaluación!</h2>
-      <p style="color:var(--sibru-text-secondary)">Su Índice de Satisfacción registrado:</p>
-      <div class="modal-igs" id="modal-igs">—</div>
-      <p style="margin-bottom:20px">Su retroalimentación ya está en el panel directivo de Grupo SIBRÚ.</p>
-      <button class="btn btn-secondary" onclick="location.reload()">Cerrar</button>
-    </div>
+  <!-- Pantalla gracias -->
+  <div class="card hidden" id="screen-thanks">
+    <div class="thanks-icon">🎉</div>
+    <div class="thanks-title">¡Gracias!</div>
+    <div class="thanks-text">Tu opinión es muy importante para nosotros.</div>
   </div>
 
-  <script src="assets/js/api.js"></script>
-  <script src="assets/js/utils.js"></script>
-  <script src="modules/encuesta/renderer.js"></script>
-  <script src="modules/encuesta/validador.js"></script>
-  <script src="modules/encuesta/submit.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-      await Renderer.cargar();
-      document.getElementById('btn-enviar').addEventListener('click', () => Submit.enviar());
+</div>
+
+<script>
+  // ============================================
+  // CONFIGURACIÓN DE PREGUNTAS
+  // ============================================
+  const preguntas = [
+    "¿Cómo fue tu experiencia al ser atendido?",
+    "¿El personal fue amable y cordial?",
+    "¿Encontraste lo que buscabas?",
+    "¿Los precios te parecieron justos?",
+    "¿El tiempo de espera fue adecuado?",
+    "¿La calidad del producto cumplió tus expectativas?",
+    "¿Volverías a comprar con nosotros?"
+  ];
+  
+  let preguntaActual = 0;
+  let respuestas = [];
+  let seleccionActual = null;
+  
+  // ============================================
+  // NAVEGACIÓN
+  // ============================================
+  function iniciar() {
+    document.getElementById('screen-welcome').classList.add('hidden');
+    document.getElementById('screen-question').classList.remove('hidden');
+    mostrarPregunta();
+  }
+  
+  function mostrarPregunta() {
+    seleccionActual = null;
+    document.getElementById('q-number').textContent = `Pregunta ${preguntaActual + 1} de ${preguntas.length}`;
+    document.getElementById('q-text').textContent = preguntas[preguntaActual];
+    document.getElementById('btn-continue').classList.remove('active');
+    
+    // Limpiar selección previa
+    document.querySelectorAll('.face-btn').forEach(b => b.classList.remove('selected'));
+    
+    // Actualizar progreso
+    const pct = ((preguntaActual) / preguntas.length) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  }
+  
+  function seleccionar(btn, valor) {
+    document.querySelectorAll('.face-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    seleccionActual = valor;
+    document.getElementById('btn-continue').classList.add('active');
+  }
+  
+  function siguiente() {
+    if (seleccionActual === null) return;
+    
+    respuestas.push({
+      pregunta: preguntaActual + 1,
+      texto: preguntas[preguntaActual],
+      valor: seleccionActual
     });
-  </script>
+    
+    preguntaActual++;
+    
+    if (preguntaActual < preguntas.length) {
+      // Animación de salida
+      const card = document.getElementById('screen-question');
+      card.style.animation = 'none';
+      setTimeout(() => {
+        card.style.animation = 'slideIn 0.4s ease-out';
+        mostrarPregunta();
+      }, 10);
+    } else {
+      // Ir a comentarios
+      document.getElementById('screen-question').classList.add('hidden');
+      document.getElementById('screen-comment').classList.remove('hidden');
+      document.getElementById('progress').style.width = '90%';
+    }
+  }
+  
+  function enviar() {
+    const comentario = document.getElementById('comentario').value.trim();
+    
+    const payload = {
+      respuestas: respuestas,
+      comentario: comentario,
+      timestamp: new Date().toISOString()
+    };
+    
+    console.log('Enviando:', payload);
+    
+    // Aquí se conectaría al Web App de Google Sheets
+    // apiPost({ accion: 'guardar_encuesta', ...payload });
+    
+    // Por ahora, mostrar agradecimiento
+    document.getElementById('screen-comment').classList.add('hidden');
+    document.getElementById('screen-thanks').classList.remove('hidden');
+    document.getElementById('progress').style.width = '100%';
+    
+    // Reiniciar después de 4 segundos
+    setTimeout(() => {
+      preguntaActual = 0;
+      respuestas = [];
+      seleccionActual = null;
+      document.getElementById('comentario').value = '';
+      document.getElementById('screen-thanks').classList.add('hidden');
+      document.getElementById('screen-welcome').classList.remove('hidden');
+      document.getElementById('progress').style.width = '0%';
+    }, 4000);
+  }
+  
+  // Soporte para teclado (espacio = continuar)
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.getElementById('btn-continue').classList.contains('active')) {
+      e.preventDefault();
+      siguiente();
+    }
+  });
+</script>
+
 </body>
 </html>
