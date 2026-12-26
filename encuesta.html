@@ -216,8 +216,11 @@ function enviar(){
     timestamp:new Date().toISOString()};
   // FIX GUARDADO: payload viaja en la URL (parámetro d), sobrevive el redirect de Google
   const d=encodeURIComponent(JSON.stringify(payload));
-  fetch(WEB_APP_URL+'?token='+TOKEN+'&d='+d,{method:'POST',mode:'no-cors'})
-    .catch(e=>console.warn('No se pudo guardar:',e));
+  fetch(WEB_APP_URL+'?token='+TOKEN+'&d='+d,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:d
+  }).catch(e=>console.warn('No se pudo guardar:',e));
   document.getElementById('screen-contact').classList.add('hidden');
   document.getElementById('screen-thanks').classList.remove('hidden');
   document.getElementById('progress').style.width='100%';
