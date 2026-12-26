@@ -15,18 +15,15 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a2
 @keyframes slideIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 .progress-wrap{position:fixed;top:0;left:0;right:0;height:6px;background:rgba(255,255,255,.2);z-index:100}
 .progress-fill{height:100%;background:#4ade80;width:0%;transition:width .4s}
-/* HERO */
 .hero-logo{height:90px;margin-bottom:18px}
 .hero-title{font-size:2rem;color:#2d5a27;font-weight:800;letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase}
 .hero-sub{font-size:1.05rem;color:#6b7280;margin-bottom:30px}
 .area-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
-.area-btn{background:#f9fafb;border:3px solid #e5e7eb;border-radius:18px;padding:26px 14px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:10px}
+.area-btn{background:#f9fafb;border:3px solid #e5e7eb;border-radius:18px;padding:34px 14px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:12px}
 .area-btn:active{transform:scale(.96)}
 .area-btn:hover{border-color:#2d5a27;background:#f0fdf4}
-.area-emoji{font-size:2.6rem}
-.area-name{font-size:1.05rem;font-weight:700;color:#111827}
-.area-tag{font-size:.75rem;color:#6b7280}
-/* pregunta */
+.area-emoji{font-size:3rem}
+.area-name{font-size:1.2rem;font-weight:700;color:#111827}
 .q-area{display:inline-block;font-size:.8rem;font-weight:700;color:#fff;background:#2d5a27;padding:4px 14px;border-radius:999px;margin-bottom:14px}
 .question-number{font-size:.85rem;color:#6b7280;text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:10px}
 .question-text{font-size:1.55rem;color:#111827;font-weight:700;margin-bottom:34px;line-height:1.3}
@@ -83,25 +80,23 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a2
     <div class="hero-title">Encuesta de Servicio</div>
     <div class="hero-sub">Grupo SIBRÜ · ¿En qué área fuiste atendido?</div>
     <div class="area-grid">
-      <button class="area-btn" onclick="elegirArea('CAJA')"><span class="area-emoji">🛒</span><span class="area-name">Caja</span><span class="area-tag">Pago / atención</span></button>
-      <button class="area-btn" onclick="elegirArea('CONGELADOS')"><span class="area-emoji">❄️</span><span class="area-name">Congelados</span><span class="area-tag">Refrigeración</span></button>
-      <button class="area-btn" onclick="elegirArea('MESA DE CORTE')"><span class="area-emoji">🔪</span><span class="area-name">Mesa de corte</span><span class="area-tag">Despiece</span></button>
-      <button class="area-btn" onclick="elegirArea('ENTREGA')"><span class="area-emoji">🚚</span><span class="area-name">Entrega</span><span class="area-tag">Mayoreo / ruta</span></button>
+      <button class="area-btn" onclick="elegirArea('Caja')"><span class="area-emoji">🛒</span><span class="area-name">Caja</span></button>
+      <button class="area-btn" onclick="elegirArea('Congelados')"><span class="area-emoji">❄️</span><span class="area-name">Congelados</span></button>
+      <button class="area-btn" onclick="elegirArea('Mesa de corte')"><span class="area-emoji">🔪</span><span class="area-name">Mesa de corte</span></button>
+      <button class="area-btn" onclick="elegirArea('Entrega')"><span class="area-emoji">🚚</span><span class="area-name">Entrega</span></button>
     </div>
   </div>
 
-  <!-- pregunta -->
   <div class="card hidden" id="screen-question">
-    <div class="q-area" id="q-area">CAJA</div>
+    <div class="q-area" id="q-area"></div>
     <div class="question-number" id="q-number"></div>
     <div class="question-text" id="q-text"></div>
     <div id="answer-area"></div>
     <button class="btn-continue" id="btn-continue" onclick="siguiente()">Continuar →</button>
   </div>
 
-  <!-- comentarios -->
   <div class="card hidden" id="screen-comment">
-    <div class="q-area" id="c-area">CAJA</div>
+    <div class="q-area" id="c-area"></div>
     <div class="comment-title">💬 Comentarios</div>
     <div class="comment-subtitle">¿Qué acción específica nos ayudaría a mejorar tu experiencia de compra?</div>
     <textarea class="comment-textarea" id="comentario" placeholder="Escribe aquí tus sugerencias (opcional)..."></textarea>
@@ -111,7 +106,6 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a2
     </div>
   </div>
 
-  <!-- contacto -->
   <div class="card hidden" id="screen-contact">
     <div class="contact-title">📞 ¿Necesitas contactar a dirección?</div>
     <div class="contact-subtitle">Déjanos un dato y nos pondremos en contacto contigo.</div>
@@ -124,7 +118,6 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a2
     </div>
   </div>
 
-  <!-- gracias -->
   <div class="card hidden" id="screen-thanks">
     <div class="thanks-icon">🎉</div>
     <div class="thanks-title">¡Gracias!</div>
@@ -214,7 +207,6 @@ function enviar(){
     whatsapp:document.getElementById('whatsapp').value.trim(),
     correo:document.getElementById('correo').value.trim(),
     timestamp:new Date().toISOString()};
-  // FIX GUARDADO: payload viaja en la URL (parámetro d), sobrevive el redirect de Google
   const d=encodeURIComponent(JSON.stringify(payload));
   fetch(WEB_APP_URL+'?token='+TOKEN+'&d='+d,{
     method:'POST',
