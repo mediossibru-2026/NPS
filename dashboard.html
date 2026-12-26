@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Ejecutivo | Grupo SIBRÚ</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#f0f2f5;color:#111827}
+.header{background:linear-gradient(135deg,#2d5a27,#1e3d1a);color:#fff;padding:18px 32px;display:flex;justify-content:space-between;align-items:center}
+.header .brand{display:flex;align-items:center;gap:14px}
+.header img{height:42px}
+.header h1{font-size:1.25rem}.header p{font-size:.85rem;opacity:.85}
+.container{max-width:1300px;margin:0 auto;padding:28px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:28px}
+.kpi{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:4px solid #2d5a27}
+.kpi.green{border-left-color:#4ade80}.kpi.warn{border-left-color:#f59e0b}.kpi.info{border-left-color:#2563eb}
+.kpi .v{font-size:2rem;font-weight:700;color:#2d5a27}.kpi .l{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;font-weight:600}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:28px}
+.panel{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.panel h3{margin-bottom:16px;color:#2d5a27;font-size:1.05rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{background:#2d5a27;color:#fff;text-align:left;padding:10px;font-size:.7rem;text-transform:uppercase;letter-spacing:.5px}
+td{padding:10px;border-bottom:1px solid #eee;vertical-align:top}
+.badge{padding:3px 10px;border-radius:6px;font-size:.7rem;font-weight:700}
+.b-no{background:#fecaca;color:#991b1b}.b-low{background:#fde68a;color:#92400e}
+.btn{background:#2d5a27;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer}
+.btn:hover{background:#1e3d1a}
+.empty{text-align:center;color:#9ca3af;padding:30px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="brand"><img src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png"><div><h1>Dashboard Ejecutivo</h1><p>Encuesta de Caja · Grupo SIBRÚ</p></div></div>
+  <button class="btn" onclick="cargar()">↻ Actualizar</button>
+</div>
+<div class="container">
+  <div class="kpis">
+    <div class="kpi"><div class="v" id="k-total">—</div><div class="l">Respuestas totales</div></div>
+    <div class="kpi green"><div class="v" id="k-prom">—</div><div class="l">Promedio global (1-5)</div></div>
+    <div class="kpi info"><div class="v" id="k-si">—</div><div class="l">% Volvería a comprar</div></div>
+    <div class="kpi warn"><div class="v" id="k-neg">—</div><div class="l">Alertas negativas</div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Promedio por pregunta</h3><canvas id="chBar" height="120"></canvas></div>
+    <div class="panel"><h3>¿Volverías a comprar?</h3><canvas id="chDonut" height="160"></canvas></div>
+  </div>
+  <div class="panel">
+    <h3 style="display:flex;justify-content:space-between;align-items:center">Comentarios negativos / NO volvería
+      <button class="btn" style="font-size:.8rem;padding:8px 14px" onclick="exportarCSV()">⬇ Exportar CSV</button></h3>
+    <div id="tabla"></div>
+  </div>
+</div>
+<script>
+const WEB_APP_URL='PEGA_AQUI_TU_URL_DE_WEB_APP';   // termina en /exec
+const TOKEN='mEDIOSSIBRU2026';
+let RES=null, chBar=null, chDonut=null;
+
+async function cargar(){
+  try{
+    const r=await fetch(`${WEB_APP_URL}?accion=resumen_caja&token=${TOKEN}`);
+    RES=await r.json();
+    if(!RES.exito) throw new Error(RES.error||'Error');
+    render();
+  }catch(e){ document.getElementById('tabla').innerHTML=`<div class="empty">Error: ${e.message}. Verifica WEB_APP_URL y token.</div>`; }
+}
+function render(){
+  document.getElementById('k-total').textContent=RES.total;
+  document.getElementById('k-prom').textContent=RES.promedioGlobal;
+  document.getElementById('k-si').textContent=RES.volveriaSi+'%';
+  document.getElementById('k-neg').textContent=RES.negativos.length;
+  // Barras
+  const labels=RES.porPregunta.map(p=>p.etiqueta), data=RES.porPregunta.map(p=>Number(p.promedio));
+  if(chBar) chBar.destroy();
+  chBar=new Chart(document.getElementById('chBar'),{type:'bar',data:{labels,datasets:[{data,backgroundColor:'#2d5a27',borderRadius:6}]},
+    options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:5}}}});
+  // Donut
+  if(chDonut) chDonut.destroy();
+  chDonut=new Chart(document.getElementById('chDonut'),{type:'doughnut',
+    data:{labels:['SÍ','NO'],datasets:[{data:[RES.volveriaSi,RES.volveriaNo],backgroundColor:['#4ade80','#dc2626']}]},
+    options:{plugins:{legend:{position:'bottom'}}}});
+  // Tabla
+  const t=document.getElementById('tabla');
+  if(!RES.negativos.length){ t.innerHTML='<div class="empty">Sin alertas negativas. ✅</div>'; return; }
+  t.innerHTML=`<table><thead><tr><th>Fecha</th><th>Prom.</th><th>Volvería</th><th>Comentario</th><th>Contacto</th></tr></thead><tbody>`+
+    RES.negativos.map(n=>{
+      const fecha=new Date(n.fecha).toLocaleString('es-MX');
+      const badge=n.volveria==='NO'?'<span class="badge b-no">NO</span>':`<span class="badge b-low">${n.promedio}</span>`;
+      const contacto=[n.whatsapp,n.correo].filter(Boolean).join(' · ')||'—';
+      return `<tr><td>${fecha}</td><td>${badge}</td><td>${n.volveria||'—'}</td><td>${n.comentario||'—'}</td><td>${contacto}</td></tr>`;
+    }).join('')+`</tbody></table>`;
+}
+function exportarCSV(){
+  if(!RES||!RES.negativos.length){alert('Sin datos');return;}
+  const head=['Fecha','Promedio','Volveria','Comentario','WhatsApp','Correo'];
+  const rows=RES.negativos.map(n=>[new Date(n.fecha).toLocaleString('es-MX'),n.promedio,n.volveria,n.comentario,n.whatsapp,n.correo]);
+  const csv=[head,...rows].map(r=>r.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='alertas_sibru.csv';a.click();
+}
+cargar();
+</script>
+</body>
+</html>
