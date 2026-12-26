@@ -70,11 +70,10 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a2
 <body>
 <div class="progress-wrap"><div class="progress-fill" id="progress"></div></div>
 <div class="top-bar">
-  <img src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png" alt="Grupo SIBRÜ">
+  <img src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png" alt="Grupo SIBRü">
   <div><h1>Grupo SIBRÜ</h1><p>Encuesta de Servicio</p></div>
 </div>
 <div class="stage">
-  <!-- HERO -->
   <div class="card" id="screen-hero">
     <img class="hero-logo" src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png" alt="SIBRÜ">
     <div class="hero-title">Encuesta de Servicio</div>
@@ -83,7 +82,7 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a2
       <button class="area-btn" onclick="elegirArea('Caja')"><span class="area-emoji">🛒</span><span class="area-name">Caja</span></button>
       <button class="area-btn" onclick="elegirArea('Congelados')"><span class="area-emoji">❄️</span><span class="area-name">Congelados</span></button>
       <button class="area-btn" onclick="elegirArea('Mesa de corte')"><span class="area-emoji">🔪</span><span class="area-name">Mesa de corte</span></button>
-      <button class="area-btn" onclick="elegirArea('Entrega')"><span class="area-emoji">🚚</span><span class="area-name">Entrega</span></button>
+      <button class="area-btn" onclick="elegirArea('Entrega')"><span class="area-emoji">🛍️</span><span class="area-name">Entrega</span></button>
     </div>
   </div>
 
@@ -202,17 +201,29 @@ function irContacto(){
   document.getElementById('progress').style.width='92%';
 }
 function enviar(){
-  const payload={accion:'guardar_encuesta',area:area,respuestas:respuestas,
-    comentario:document.getElementById('comentario').value.trim(),
-    whatsapp:document.getElementById('whatsapp').value.trim(),
-    correo:document.getElementById('correo').value.trim(),
-    timestamp:new Date().toISOString()};
-  const d=encodeURIComponent(JSON.stringify(payload));
-  fetch(WEB_APP_URL+'?token='+TOKEN+'&d='+d,{
+  // Capturar valores ANTES de cualquier otra cosa
+  const comentario = document.getElementById('comentario').value.trim();
+  const whatsapp = document.getElementById('whatsapp').value.trim();
+  const correo = document.getElementById('correo').value.trim();
+  
+  const payload={
+    accion:'guardar_encuesta',
+    area:area,
+    respuestas:respuestas,
+    comentario:comentario,
+    whatsapp:whatsapp,
+    correo:correo,
+    timestamp:new Date().toISOString()
+  };
+  
+  // Enviar SOLO en el body (no en URL) para evitar truncamiento
+  fetch(WEB_APP_URL+'?token='+TOKEN,{
     method:'POST',
     headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:d
-  }).catch(e=>console.warn('No se pudo guardar:',e));
+    body:JSON.stringify(payload)
+  }).then(r=>console.log('Respuesta:',r.status))
+    .catch(e=>console.error('Error:',e));
+  
   document.getElementById('screen-contact').classList.add('hidden');
   document.getElementById('screen-thanks').classList.remove('hidden');
   document.getElementById('progress').style.width='100%';
