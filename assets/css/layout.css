@@ -1,6 +1,3 @@
-/* ============================================
-   LAYOUT - GRUPO SIBRÜ (encuesta)
-   ============================================ */
 .page-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
 
 .progress-bar-wrap {
@@ -20,7 +17,6 @@
 }
 .progress-meta { display: flex; justify-content: space-between; font-size: var(--font-size-sm); color: var(--sibru-text-secondary); }
 
-/* Sección de datos del cliente */
 .client-card {
   background: var(--sibru-card); border-radius: var(--border-radius-md);
   padding: var(--spacing-xl); box-shadow: var(--shadow-sm);
@@ -28,7 +24,6 @@
 }
 .client-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--spacing-lg); }
 
-/* Acordeón de bloques */
 .bloque {
   background: var(--sibru-card); border-radius: var(--border-radius-md);
   box-shadow: var(--shadow-sm); margin-bottom: var(--spacing-md); overflow: hidden;
@@ -58,21 +53,18 @@
 .comentario-bloque { margin-top: var(--spacing-md); }
 .comentario-bloque label { font-size: var(--font-size-sm); font-weight: 600; color: var(--sibru-text-secondary); }
 
-/* Cierre general */
 .cierre-card {
   background: var(--sibru-card); border-radius: var(--border-radius-md);
   padding: var(--spacing-xl); box-shadow: var(--shadow-sm);
   border-left: 4px solid var(--sibru-accent-green); margin-top: var(--spacing-xl);
 }
 
-/* Barra de acciones inferior */
 .action-bar {
   position: sticky; bottom: 0; background: var(--sibru-card);
   padding: var(--spacing-md) var(--spacing-xl); box-shadow: 0 -2px 10px rgba(0,0,0,.08);
   display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-md);
 }
 
-/* Modal confirmación */
 .modal-overlay {
   position: fixed; inset: 0; background: rgba(0,0,0,.5);
   display: none; align-items: center; justify-content: center; z-index: 200;
