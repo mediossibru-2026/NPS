@@ -201,24 +201,25 @@ function irContacto(){
   document.getElementById('progress').style.width='92%';
 }
 function enviar(){
-  const comentario = document.getElementById('comentario').value.trim();
-  const whatsapp   = document.getElementById('whatsapp').value.trim();
-  const correo     = document.getElementById('correo').value.trim();
+  const comentario = document.getElementById('comentario').value.trim().slice(0,300);
+  const whatsapp   = document.getElementById('whatsapp').value.trim().slice(0,30);
+  const correo     = document.getElementById('correo').value.trim().slice(0,60);
 
-  const body = new URLSearchParams();
-  body.append('accion','guardar_encuesta');
-  body.append('area', area || 'Caja');
-  body.append('respuestas', JSON.stringify(respuestas));
-  body.append('comentario', comentario);
-  body.append('whatsapp', whatsapp);
-  body.append('correo', correo);
+  const payload = {
+    accion:'guardar_encuesta',
+    area: area || 'Caja',
+    respuestas: respuestas,
+    comentario: comentario,
+    whatsapp: whatsapp,
+    correo: correo,
+    timestamp: new Date().toISOString()
+  };
 
-  fetch(WEB_APP_URL, {
-    method:'POST',
-    mode:'no-cors',
-    headers:{'Content-Type':'application/x-www-form-urlencoded'},
-    body: body.toString()
-  }).then(()=>console.log('✅ POST enviado')).catch(e=>console.error('❌',e));
+  // GET con d= en URL → doGet guarda, sin redirect 401
+  const d = encodeURIComponent(JSON.stringify(payload));
+  fetch(WEB_APP_URL + '?token=' + TOKEN + '&d=' + d, { method:'GET', mode:'no-cors' })
+    .then(()=>console.log('✅ Encuesta registrada'))
+    .catch(e=>console.error('❌',e));
 
   document.getElementById('screen-contact').classList.add('hidden');
   document.getElementById('screen-thanks').classList.remove('hidden');
