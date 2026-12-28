@@ -202,25 +202,26 @@ function irContacto(){
 }
 function enviar(){
   const comentario = document.getElementById('comentario').value.trim();
-  const whatsapp = document.getElementById('whatsapp').value.trim();
-  const correo = document.getElementById('correo').value.trim();
-  
-  const payload={
-    accion:'guardar_encuesta',
-    area:area,
-    respuestas:respuestas,
-    comentario:comentario,
-    whatsapp:whatsapp,
-    correo:correo,
-    timestamp:new Date().toISOString()
-  };
-  
-  // Enviar en la URL con no-cors (ya probado que funciona)
-  const d=encodeURIComponent(JSON.stringify(payload));
-  fetch(WEB_APP_URL+'?token='+TOKEN+'&d='+d,{method:'POST',mode:'no-cors'})
-    .then(()=>console.log('Enviado'))
-    .catch(e=>console.error('Error:',e));
-  
+  const whatsapp   = document.getElementById('whatsapp').value.trim();
+  const correo     = document.getElementById('correo').value.trim();
+
+  // form-urlencoded + no-cors = simple request (sin preflight CORS, sin límite de URL)
+  const body = new URLSearchParams();
+  body.append('token', TOKEN);
+  body.append('accion', 'guardar_encuesta');
+  body.append('area', area || 'Caja');
+  body.append('respuestas', JSON.stringify(respuestas));
+  body.append('comentario', comentario);
+  body.append('whatsapp', whatsapp);
+  body.append('correo', correo);
+
+  fetch(WEB_APP_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: body.toString()
+  }).then(()=>console.log('✅ POST enviado')).catch(e=>console.error('❌',e));
+
   document.getElementById('screen-contact').classList.add('hidden');
   document.getElementById('screen-thanks').classList.remove('hidden');
   document.getElementById('progress').style.width='100%';
