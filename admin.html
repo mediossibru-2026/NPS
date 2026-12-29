@@ -47,7 +47,7 @@ td{padding:10px;border-bottom:1px solid #eee}
 <div id="login-screen" class="hidden">
   <div class="login-box">
     <h2>🔒 Acceso Administrativo<br>Grupo SIBRÜ</h2>
-    <div class="field"><label>Correo</label><input type="email" id="login-correo" placeholder="admin@gruposibru.com"></div>
+    <div class="field"><label>Correo</label><input type="email" id="login-correo" placeholder="marketing@gruposibru.com"></div>
     <div class="field"><label>Contraseña</label><input type="password" id="login-pass"></div>
     <div id="login-msg"></div>
     <button class="btn" style="width:100%" onclick="login()">Ingresar</button>
@@ -100,13 +100,15 @@ function init(){
   if(s){ document.getElementById('app-screen').classList.remove('hidden'); document.getElementById('user-label').textContent=JSON.parse(s).correo; cargarTodo(); }
   else { document.getElementById('login-screen').classList.remove('hidden'); }
 }
+
 async function api(accion,body){
   const url=body?`${WEB_APP_URL}?token=${TOKEN}`:`${WEB_APP_URL}?accion=${accion}&token=${TOKEN}`;
-  const opts=body?{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion,...body})}:{method:'GET'};
+  const opts=body?{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({accion,...body})}:{method:'GET',mode:'no-cors'};
   const r=await fetch(url,opts);
   if(!body) return await r.json();
   return {exito:true};
 }
+
 async function login(){
   const correo=document.getElementById('login-correo').value;
   const pass=document.getElementById('login-pass').value;
@@ -123,7 +125,9 @@ async function login(){
     }
   }catch(e){ document.getElementById('login-msg').innerHTML=`<div class="alert alert-err">Error: ${e.message}</div>`; }
 }
+
 function logout(){ localStorage.removeItem(SESSION_KEY); location.reload(); }
+
 function tab(name,el){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
@@ -131,6 +135,7 @@ function tab(name,el){
   el.classList.add('active');
   if(name==='auditoria') cargarAuditoria();
 }
+
 async function cargarTodo(){
   try{
     const cfg=await api('configuracion');
@@ -144,14 +149,16 @@ async function cargarTodo(){
       bloques.map(b=>`<tr><td><strong>${b.nombre}</strong></td><td>${Math.round(b.ponderacion*100)}%</td><td>${(b.preguntas||[]).length}</td><td>${b.activo?'<span class="badge b-on">Activo</span>':'<span class="badge b-off">Inactivo</span>'}</td></tr>`).join('')+`</tbody></table>`:'<div class="alert">Sin bloques configurados.</div>';
   }catch(e){ document.getElementById('bloques-list').innerHTML=`<div class="alert alert-err">Error: ${e.message}</div>`; }
 }
+
 async function cargarAuditoria(){
   try{
     const r=await api('auditoria');
     const logs=r.datos||[];
     document.getElementById('auditoria-list').innerHTML=logs.length?`<table><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead><tbody>`+
-      logs.map(l=>`<tr><td>${new Date(l.fecha).toLocaleString('es-MX')}</td><td>${l.usuario}</td><td><span class="badge b-on">${l.accion}</span></td><td>${l.detalle}</td></tr>`).join('')+`</tbody></table>`:'<div class="alert">Sin registros.</div>';
+      logs.map(l=>`<tr><td>${new Date(l.fecha).toLocaleString('es-MX')}</td><td>${l.usuario}</td><td><span class="badge b-on">${l.accion}</span></td><td>${l.detalle}</td></tr>`).join('')+`</tbody></table>`:'<div class="alert">Sin registros de auditoría.</div>';
   }catch(e){ document.getElementById('auditoria-list').innerHTML=`<div class="alert alert-err">Error: ${e.message}</div>`; }
 }
+
 init();
 </script>
 </body>
