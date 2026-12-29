@@ -2,7 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2d5a27">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Encuesta SIBRÜ">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/sdhnyr5e/image/upload/w_180,h_180,c_pad,b_white/v1797431518/logo2026.png">
 <title>Encuesta de Servicio | Grupo SIBRÜ</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -107,9 +114,33 @@ body{display:flex;flex-direction:column;background:linear-gradient(180deg,#2d5a2
   .face-btn{flex:0 0 calc(50% - 4px)}
   .question-text{font-size:1.05rem}
 }
+
+/* ============================================
+   BLOQUEO DE ORIENTACIÓN (tablet horizontal)
+   ============================================ */
+.rotate-warning{
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(180deg,#2d5a27,#1e3d1a);
+  color:#fff;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:30px;
+}
+.rotate-warning .r-icon{font-size:4rem;margin-bottom:16px;animation:tilt 1.2s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+.rotate-warning h2{font-size:1.4rem;margin-bottom:8px}
+@media screen and (orientation:landscape){
+  .rotate-warning{display:flex}
+}
 </style>
 </head>
 <body>
+
+<!-- BLOQUEO DE ORIENTACIÓN -->
+<div class="rotate-warning">
+  <div class="r-icon">📱</div>
+  <h2>Gira la tablet</h2>
+  <p>Esta encuesta se usa en posición vertical.</p>
+</div>
+
 <div class="progress-wrap"><div class="progress-fill" id="progress"></div></div>
 <div class="top-bar">
   <img src="https://res.cloudinary.com/sdhnyr5e/image/upload/v1797431518/logo2026.png" alt="Grupo SIBRÜ">
@@ -281,6 +312,13 @@ function enviar(){
 }
 function abrirAviso(){document.getElementById('aviso-modal').classList.add('visible')}
 function cerrarAviso(){document.getElementById('aviso-modal').classList.remove('visible')}
+
+// Registro del Service Worker para modo app / offline
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW no registrado:', e));
+  });
+}
 </script>
 </body>
 </html>
