@@ -154,6 +154,22 @@ const preguntas=[
 ];
 const faces=[{v:5,e:"😍",l:"Excelente"},{v:4,e:"🙂",l:"Buena"},{v:3,e:"😐",l:"Regular"},{v:2,e:"😕",l:"Mala"},{v:1,e:"😡",l:"Pésima"}];
 let area=null,preguntaActual=0,respuestas=[],seleccionActual=null;
+// Auto-selección de área desde QR (?area=Caja, ?area=Congelados, etc.)
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const areaParam = params.get('area');
+  if(areaParam){
+    const areasValidas = ['Caja','Congelados','Mesa de corte','Entrega'];
+    if(areasValidas.includes(areaParam)){
+      area = areaParam;
+      document.getElementById('q-area').textContent = area;
+      document.getElementById('c-area').textContent = area;
+      document.getElementById('screen-hero').classList.add('hidden');
+      document.getElementById('screen-question').classList.remove('hidden');
+      mostrarPregunta();
+    }
+  }
+})();
 
 function elegirArea(a){
   area=a;
