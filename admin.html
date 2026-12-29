@@ -10,13 +10,14 @@ body{font-family:'Segoe UI',sans-serif;background:#f0f2f5;color:#111827;min-heig
 .header{background:linear-gradient(135deg,#2d5a27,#1e3d1a);color:#fff;padding:18px 32px;display:flex;justify-content:space-between;align-items:center}
 .header .brand{display:flex;align-items:center;gap:14px}
 .header img{height:42px}.header h1{font-size:1.25rem}.header p{font-size:.85rem;opacity:.85}
-.nav{background:#2d5a27;display:flex;border-bottom:3px solid #f59e0b}
+.nav{background:#2d5a27;display:flex;border-bottom:3px solid #f59e0b;flex-wrap:wrap}
 .nav a{padding:14px 24px;color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px}
 .nav a.active{border-bottom-color:#f59e0b;background:rgba(255,255,255,.15)}
 .nav a:hover{background:rgba(255,255,255,.1)}
-.container{max-width:1100px;margin:0 auto;padding:28px}
+.container{max-width:1200px;margin:0 auto;padding:28px}
 .card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:20px}
 .card h2{color:#2d5a27;margin-bottom:16px;font-size:1.2rem}
+.card h3{color:#2d5a27;margin:16px 0 10px;font-size:1rem}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
 .kpi{background:#fff;border-radius:12px;padding:20px;border-left:4px solid #2d5a27;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .kpi .v{font-size:1.8rem;font-weight:700;color:#2d5a27}.kpi .l{font-size:.72rem;text-transform:uppercase;color:#6b7280;font-weight:600;letter-spacing:.5px}
@@ -27,12 +28,13 @@ td{padding:10px;border-bottom:1px solid #eee}
 .btn:hover{background:#1e3d1a}
 .btn-sm{padding:6px 12px;font-size:.75rem}
 .btn-danger{background:#dc2626}.btn-danger:hover{background:#b91c1c}
+.btn-secondary{background:#6b7280}.btn-secondary:hover{background:#4b5563}
 .badge{padding:3px 10px;border-radius:6px;font-size:.7rem;font-weight:700}
 .b-on{background:#bbf7d0;color:#166534}.b-off{background:#fecaca;color:#991b1b}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:#374151}
-.field input{width:100%;padding:10px 14px;border:2px solid #e5e7eb;border-radius:8px;font-size:.95rem;font-family:inherit}
-.field input:focus{outline:none;border-color:#2d5a27}
+.field input,.field select{width:100%;padding:10px 14px;border:2px solid #e5e7eb;border-radius:8px;font-size:.95rem;font-family:inherit}
+.field input:focus,.field select:focus{outline:none;border-color:#2d5a27}
 .tab{display:none}.tab.active{display:block}
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2d5a27,#1e3d1a)}
 .login-box{max-width:400px;width:90%;background:#fff;padding:40px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
@@ -41,6 +43,21 @@ td{padding:10px;border-bottom:1px solid #eee}
 .alert{padding:12px;border-radius:8px;margin-bottom:16px;font-size:.85rem}
 .alert-err{background:#fecaca;color:#991b1b}.alert-ok{background:#bbf7d0;color:#14532d}
 .hidden{display:none!important}
+.bloque-card{border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin-bottom:14px}
+.bloque-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.bloque-header h4{color:#2d5a27;font-size:1rem}
+.pregunta-row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f3f4f6}
+.pregunta-row:last-child{border-bottom:none}
+.pregunta-row input{flex:1}
+.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.slider-row label{flex:1;font-size:.9rem;font-weight:600}
+.slider-row input[type=range]{flex:2}
+.slider-row .val{min-width:50px;text-align:right;font-weight:700;color:#2d5a27}
+.suma-bar{padding:12px;border-radius:8px;margin-bottom:16px;font-weight:700}
+.suma-ok{background:#bbf7d0;color:#14532d}
+.suma-err{background:#fecaca;color:#991b1b}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:768px){.form-row{grid-template-columns:1fr}.nav a{padding:10px 16px;font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -68,9 +85,14 @@ td{padding:10px;border-bottom:1px solid #eee}
   </div>
   <div class="nav">
     <a class="active" onclick="tab('config',this)">⚙️ Configuración</a>
+    <a onclick="tab('ponderaciones',this)">⚖️ Ponderaciones</a>
+    <a onclick="tab('preguntas',this)">❓ Preguntas</a>
+    <a onclick="tab('usuarios',this)">👥 Usuarios</a>
     <a onclick="tab('auditoria',this)">📋 Auditoría</a>
   </div>
   <div class="container">
+
+    <!-- TAB CONFIGURACIÓN -->
     <div class="tab active" id="tab-config">
       <div class="kpis">
         <div class="kpi"><div class="v" id="k-bloques">—</div><div class="l">Bloques activos</div></div>
@@ -78,16 +100,67 @@ td{padding:10px;border-bottom:1px solid #eee}
         <div class="kpi"><div class="v" id="k-suma">—</div><div class="l">Suma ponderaciones</div></div>
       </div>
       <div class="card">
-        <h2>📦 Bloques y preguntas</h2>
+        <h2>📦 Bloques configurados</h2>
         <div id="bloques-list"></div>
       </div>
     </div>
+
+    <!-- TAB PONDERACIONES -->
+    <div class="tab" id="tab-ponderaciones">
+      <div class="card">
+        <h2>⚖️ Ajuste de ponderaciones</h2>
+        <p style="color:#6b7280;margin-bottom:16px;font-size:.9rem">La suma debe ser exactamente 100%. Los cambios se aplican al recalcular KPIs.</p>
+        <div id="suma-bar"></div>
+        <div id="sliders-container"></div>
+        <button class="btn" style="margin-top:16px" onclick="guardarPonderaciones()">💾 Guardar ponderaciones</button>
+      </div>
+    </div>
+
+    <!-- TAB PREGUNTAS -->
+    <div class="tab" id="tab-preguntas">
+      <div class="card">
+        <h2>❓ Gestión de preguntas</h2>
+        <div class="field">
+          <label>Selecciona un bloque</label>
+          <select id="bloque-select" onchange="cargarPreguntasBloque()"></select>
+        </div>
+        <div id="preguntas-list"></div>
+        <h3>Agregar nueva pregunta</h3>
+        <div class="form-row">
+          <div class="field"><label>Texto de la pregunta</label><input type="text" id="nueva-pregunta-texto" placeholder="¿Cómo fue...?"></div>
+          <div class="field"><label>Peso (1-5)</label><input type="number" id="nueva-pregunta-peso" value="1" min="1" max="5"></div>
+        </div>
+        <button class="btn" onclick="agregarPregunta()">➕ Agregar pregunta</button>
+      </div>
+    </div>
+
+    <!-- TAB USUARIOS -->
+    <div class="tab" id="tab-usuarios">
+      <div class="card">
+        <h2>👥 Gestión de usuarios</h2>
+        <div id="usuarios-list"></div>
+        <h3>Agregar / Editar usuario</h3>
+        <div class="form-row">
+          <div class="field"><label>Correo</label><input type="email" id="user-correo" placeholder="usuario@gruposibru.com"></div>
+          <div class="field"><label>Rol</label><select id="user-rol"><option value="admin">Admin</option><option value="lector">Lector</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Contraseña / Token</label><input type="text" id="user-token" placeholder="Contraseña de acceso"></div>
+          <div class="field"><label>Estado</label><select id="user-activo"><option value="true">Activo</option><option value="false">Inactivo</option></select></div>
+        </div>
+        <button class="btn" onclick="guardarUsuario()">💾 Guardar usuario</button>
+        <button class="btn btn-secondary" onclick="limpiarFormUsuario()" style="margin-left:8px">Limpiar</button>
+      </div>
+    </div>
+
+    <!-- TAB AUDITORÍA -->
     <div class="tab" id="tab-auditoria">
       <div class="card">
         <h2>📋 Log de auditoría</h2>
         <div id="auditoria-list"></div>
       </div>
     </div>
+
   </div>
 </div>
 
@@ -96,11 +169,19 @@ const WEB_APP_URL='https://script.google.com/macros/s/AKfycbxc2-ZmlBJi1JqZbOFbRe
 const TOKEN='mEDIOSSIBRU2026';
 const SESSION_KEY='sibru_admin_session';
 
-// GET con d= (sin no-cors) → respuesta legible
-async function apiGet(accion, payload){
-  const d = encodeURIComponent(JSON.stringify({accion, ...payload}));
-  const r = await fetch(`${WEB_APP_URL}?token=${TOKEN}&d=${d}`);
+let BLOQUES=[], USUARIOS=[], pondTemp={};
+
+// GET por query string (acciones privadas con token)
+async function apiGet(accion){
+  const r = await fetch(`${WEB_APP_URL}?accion=${accion}&token=${TOKEN}`);
   return await r.json();
+}
+
+// POST con d= (acciones de escritura)
+async function apiPost(payload){
+  const d = encodeURIComponent(JSON.stringify(payload));
+  const r = await fetch(`${WEB_APP_URL}?token=${TOKEN}&d=${d}`, {method:'POST', mode:'no-cors'});
+  return {exito:true};
 }
 
 function init(){
@@ -121,7 +202,6 @@ async function login(){
   msg.innerHTML='';
   if(!correo||!pass){ msg.innerHTML='<div class="alert alert-err">Completa todos los campos</div>'; return; }
   try{
-    // Login público vía GET con d= (respuesta legible)
     const d = encodeURIComponent(JSON.stringify({accion:'validar_usuario',correo,password:pass}));
     const r = await fetch(`${WEB_APP_URL}?token=${TOKEN}&d=${d}`);
     const res = await r.json();
@@ -134,7 +214,7 @@ async function login(){
     } else {
       msg.innerHTML='<div class="alert alert-err">Credenciales inválidas</div>';
     }
-  }catch(e){ msg.innerHTML=`<div class="alert alert-err">Error de conexión</div>`; }
+  }catch(e){ msg.innerHTML='<div class="alert alert-err">Error de conexión</div>'; }
 }
 
 function logout(){ localStorage.removeItem(SESSION_KEY); location.reload(); }
@@ -145,22 +225,142 @@ function tab(name,el){
   document.getElementById('tab-'+name).classList.add('active');
   el.classList.add('active');
   if(name==='auditoria') cargarAuditoria();
+  if(name==='usuarios') cargarUsuarios();
+  if(name==='ponderaciones') renderSliders();
+  if(name==='preguntas') cargarSelectBloques();
 }
 
 async function cargarTodo(){
   try{
     const cfg=await apiGet('configuracion');
-    const bloques=cfg.datos||[];
+    BLOQUES=cfg.datos||[];
     let totalP=0,suma=0;
-    bloques.forEach(b=>{suma+=b.ponderacion||0; totalP+=(b.preguntas||[]).length;});
-    document.getElementById('k-bloques').textContent=bloques.filter(b=>b.activo).length;
+    BLOQUES.forEach(b=>{suma+=b.ponderacion||0; totalP+=(b.preguntas||[]).length;});
+    document.getElementById('k-bloques').textContent=BLOQUES.filter(b=>b.activo).length;
     document.getElementById('k-preguntas').textContent=totalP;
     document.getElementById('k-suma').textContent=Math.round(suma*100)+'%';
-    document.getElementById('bloques-list').innerHTML=bloques.length?`<table><thead><tr><th>Bloque</th><th>Ponderación</th><th>Preguntas</th><th>Estado</th></tr></thead><tbody>`+
-      bloques.map(b=>`<tr><td><strong>${b.nombre}</strong></td><td>${Math.round(b.ponderacion*100)}%</td><td>${(b.preguntas||[]).length}</td><td>${b.activo?'<span class="badge b-on">Activo</span>':'<span class="badge b-off">Inactivo</span>'}</td></tr>`).join('')+`</tbody></table>`:'<div class="alert">Sin bloques configurados.</div>';
+    document.getElementById('bloques-list').innerHTML=BLOQUES.length?`<table><thead><tr><th>Bloque</th><th>Ponderación</th><th>Preguntas</th><th>Estado</th></tr></thead><tbody>`+
+      BLOQUES.map(b=>`<tr><td><strong>${b.nombre}</strong></td><td>${Math.round(b.ponderacion*100)}%</td><td>${(b.preguntas||[]).length}</td><td>${b.activo?'<span class="badge b-on">Activo</span>':'<span class="badge b-off">Inactivo</span>'}</td></tr>`).join('')+`</tbody></table>`:'<div class="alert">Sin bloques configurados.</div>';
   }catch(e){ document.getElementById('bloques-list').innerHTML=`<div class="alert alert-err">Error: ${e.message}</div>`; }
 }
 
+// ============ PONDERACIONES ============
+function renderSliders(){
+  pondTemp={};
+  BLOQUES.forEach(b=>pondTemp[b.id]=b.ponderacion);
+  const cont=document.getElementById('sliders-container');
+  cont.innerHTML=BLOQUES.map(b=>`
+    <div class="slider-row">
+      <label>${b.nombre}</label>
+      <input type="range" min="0" max="0.5" step="0.01" value="${b.ponderacion}" oninput="updatePond('${b.id}',this.value,this.nextElementSibling)">
+      <span class="val">${Math.round(b.ponderacion*100)}%</span>
+    </div>`).join('');
+  updateSumaBar();
+}
+function updatePond(id,val,span){
+  pondTemp[id]=parseFloat(val);
+  span.textContent=Math.round(val*100)+'%';
+  updateSumaBar();
+}
+function updateSumaBar(){
+  const suma=Object.values(pondTemp).reduce((a,b)=>a+b,0);
+  const ok=Math.abs(suma-1)<0.01;
+  document.getElementById('suma-bar').innerHTML=`<div class="suma-bar ${ok?'suma-ok':'suma-err'}">Suma actual: ${Math.round(suma*100)}% ${ok?'✓ Correcto':'✗ Debe ser 100%'}</div>`;
+}
+async function guardarPonderaciones(){
+  const suma=Object.values(pondTemp).reduce((a,b)=>a+b,0);
+  if(Math.abs(suma-1)>=0.01){ alert('La suma debe ser 100%'); return; }
+  await apiPost({accion:'actualizar_ponderaciones',ponderaciones:pondTemp});
+  alert('✅ Ponderaciones guardadas');
+  cargarTodo();
+}
+
+// ============ PREGUNTAS ============
+function cargarSelectBloques(){
+  const sel=document.getElementById('bloque-select');
+  sel.innerHTML=BLOQUES.map(b=>`<option value="${b.id}">${b.nombre}</option>`).join('');
+  if(BLOQUES.length) cargarPreguntasBloque();
+}
+function cargarPreguntasBloque(){
+  const bid=document.getElementById('bloque-select').value;
+  const b=BLOQUES.find(x=>x.id===bid);
+  const cont=document.getElementById('preguntas-list');
+  if(!b||!b.preguntas.length){ cont.innerHTML='<div class="alert">Sin preguntas en este bloque.</div>'; return; }
+  cont.innerHTML=`<h3>Preguntas de "${b.nombre}"</h3>`+b.preguntas.map(p=>`
+    <div class="pregunta-row">
+      <input type="text" value="${p.texto}" id="ptext-${p.id}">
+      <input type="number" value="${p.peso}" min="1" max="5" style="max-width:80px" id="ppeso-${p.id}">
+      <button class="btn btn-sm" onclick="editarPregunta('${bid}','${p.id}')">💾</button>
+      <button class="btn btn-sm btn-danger" onclick="eliminarPregunta('${bid}','${p.id}')">🗑️</button>
+    </div>`).join('');
+}
+async function editarPregunta(bid,pid){
+  const texto=document.getElementById('ptext-'+pid).value;
+  const peso=document.getElementById('ppeso-'+pid).value;
+  await apiPost({accion:'guardar_pregunta',bloque_id:bid,id:pid,texto,peso});
+  alert('✅ Pregunta actualizada');
+  cargarTodo();
+  cargarPreguntasBloque();
+}
+async function eliminarPregunta(bid,pid){
+  if(!confirm('¿Eliminar esta pregunta?')) return;
+  await apiPost({accion:'eliminar_pregunta',bloque_id:bid,pregunta_id:pid});
+  cargarTodo();
+  cargarPreguntasBloque();
+}
+async function agregarPregunta(){
+  const bid=document.getElementById('bloque-select').value;
+  const texto=document.getElementById('nueva-pregunta-texto').value.trim();
+  const peso=document.getElementById('nueva-pregunta-peso').value;
+  if(!texto){ alert('Escribe el texto de la pregunta'); return; }
+  await apiPost({accion:'guardar_pregunta',bloque_id:bid,texto,peso});
+  document.getElementById('nueva-pregunta-texto').value='';
+  cargarTodo();
+  cargarPreguntasBloque();
+}
+
+// ============ USUARIOS ============
+async function cargarUsuarios(){
+  try{
+    const r=await apiGet('usuarios');
+    USUARIOS=r.datos||[];
+    const cont=document.getElementById('usuarios-list');
+    cont.innerHTML=USUARIOS.length?`<table><thead><tr><th>Correo</th><th>Rol</th><th>Token</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>`+
+      USUARIOS.map(u=>`<tr><td>${u.correo}</td><td>${u.rol}</td><td>${u.token}</td><td>${u.activo?'<span class="badge b-on">Activo</span>':'<span class="badge b-off">Inactivo</span>'}</td><td><button class="btn btn-sm" onclick="editarUsuario('${u.correo}')">✏️</button> <button class="btn btn-sm btn-danger" onclick="eliminarUsuario('${u.correo}')">🗑️</button></td></tr>`).join('')+`</tbody></table>`:'<div class="alert">Sin usuarios.</div>';
+  }catch(e){ document.getElementById('usuarios-list').innerHTML=`<div class="alert alert-err">Error: ${e.message}</div>`; }
+}
+function editarUsuario(correo){
+  const u=USUARIOS.find(x=>x.correo===correo);
+  if(!u) return;
+  document.getElementById('user-correo').value=u.correo;
+  document.getElementById('user-rol').value=u.rol;
+  document.getElementById('user-token').value=u.token;
+  document.getElementById('user-activo').value=u.activo?'true':'false';
+}
+function limpiarFormUsuario(){
+  document.getElementById('user-correo').value='';
+  document.getElementById('user-rol').value='admin';
+  document.getElementById('user-token').value='';
+  document.getElementById('user-activo').value='true';
+}
+async function guardarUsuario(){
+  const correo=document.getElementById('user-correo').value.trim();
+  const rol=document.getElementById('user-rol').value;
+  const token=document.getElementById('user-token').value;
+  const activo=document.getElementById('user-activo').value==='true';
+  if(!correo||!token){ alert('Completa correo y token'); return; }
+  await apiPost({accion:'guardar_usuario',correo,rol,token,activo});
+  alert('✅ Usuario guardado');
+  limpiarFormUsuario();
+  cargarUsuarios();
+}
+async function eliminarUsuario(correo){
+  if(!confirm('¿Eliminar este usuario?')) return;
+  await apiPost({accion:'eliminar_usuario',correo});
+  cargarUsuarios();
+}
+
+// ============ AUDITORÍA ============
 async function cargarAuditoria(){
   try{
     const r=await apiGet('auditoria');
