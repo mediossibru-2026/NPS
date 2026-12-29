@@ -1,0 +1,26 @@
+{
+  "name": "Encuesta de Servicio Grupo SIBRÜ",
+  "short_name": "Encuesta SIBRÜ",
+  "description": "Encuesta de satisfacción por área: Caja, Congelados, Mesa de corte y Entrega.",
+  "start_url": "./encuesta.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e3d1a",
+  "theme_color": "#2d5a27",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/sdhnyr5e/image/upload/w_192,h_192,c_pad,b_white/v1797431518/logo2026.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://res.cloudinary.com/sdhnyr5e/image/upload/w_512,h_512,c_pad,b_white/v1797431518/logo2026.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
